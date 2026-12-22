@@ -4,7 +4,7 @@ COPY web/package.json web/package-lock.json web/tsconfig.json web/vite.config.ts
 COPY web/src ./src
 RUN npm ci --ignore-scripts && npm run typecheck && npm run build
 
-FROM maven:3.9-eclipse-temurin-21@sha256:c07f7ccfb8ca6c9fa29ee523f00afa7d2ca6132c92f8652c4aebb5ee3491f502 AS backend-build
+FROM maven:3.10.2-eclipse-temurin-27@sha256:f290c21ed5f807f94c4d9cb4bfd7d73fa2be3b3905ee508130352935eea0e23f AS backend-build
 WORKDIR /workspace
 COPY pom.xml .
 COPY src ./src
